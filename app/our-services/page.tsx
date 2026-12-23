@@ -32,7 +32,7 @@ export default function ServicesPage() {
         phone={{ display: site.phone.display, href: telHref }}
         photos={[
           { src: "/images/dr-alpesh-parekh.png", alt: "Dr. Alpesh Parekh, Orthopaedic Surgeon", position: "top" },
-          { src: "/images/stock/gynecology-ultrasound.jpg", alt: "Pregnancy ultrasound scan" },
+          { src: "/images/india/mother-baby.jpg", alt: "Indian mother holding her baby" },
           { src: "/images/stock/pharmacist.jpg", alt: "Pharmacist at the in-house pharmacy" },
         ]}
       />

@@ -117,11 +117,12 @@ export function SiteHeader({ departments }: { departments: MenuDept[] }) {
         Skip to main content
       </a>
       <header
-        className={`sticky top-0 z-40 transition-transform duration-300 ${hiddenByScroll && !openMenu ? "-translate-y-full" : "translate-y-0"}`}
+        className="sticky top-0 z-40 h-0"
       >
+        <div className={`transition-transform duration-500 ${hiddenByScroll && !openMenu ? "-translate-y-[110%]" : "translate-y-0"}`}>
         <EmergencyBar isEmergencyPage={isEmergencyPage} />
-        <div className="border-b border-slate-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85">
-          <div className="container-site flex h-[72px] items-center justify-between gap-6">
+        <div className="mx-auto mt-3 w-[calc(100%-1.5rem)] max-w-[1200px] rounded-full bg-white/95 shadow-lg shadow-radiograph/10 backdrop-blur-xl supports-[backdrop-filter]:bg-white/90">
+          <div className="flex h-[68px] items-center justify-between gap-4 pl-6 pr-3">
             <Link href="/" className="flex shrink-0 items-center" aria-label={`${site.name} — home`}>
               <Image src={site.logo.src} alt="" width={site.logo.width} height={site.logo.height} priority className="h-11 w-auto" />
               <span className="sr-only">{site.name}</span>
@@ -259,6 +260,7 @@ export function SiteHeader({ departments }: { departments: MenuDept[] }) {
               </button>
             </div>
           </div>
+        </div>
         </div>
       </header>
 

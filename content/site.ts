@@ -116,11 +116,11 @@ export const nav = [
 export const partners = {
   heading: null as string | null,
   logos: [
-    { src: "/images/partners/partner-1.png", width: 225, height: 225, alt: "Partner logo" },
-    { src: "/images/partners/partner-2.png", width: 225, height: 225, alt: "Partner logo" },
-    { src: "/images/partners/partner-3.jpg", width: 410, height: 123, alt: "Sterling Hospitals" },
-    { src: "/images/partners/partner-4.png", width: 206, height: 245, alt: "Partner logo" },
-    { src: "/images/partners/partner-5.jpg", width: 327, height: 154, alt: "Partner logo" },
+    { src: "/images/partners/partner-1-trim.png", width: 202, height: 78, alt: "Aadicura Superspeciality Hospital" },
+    { src: "/images/partners/partner-2-trim.png", width: 164, height: 151, alt: "Bhailal Amin General Hospital" },
+    { src: "/images/partners/partner-3-trim.png", width: 402, height: 101, alt: "Sterling Hospitals" },
+    { src: "/images/partners/partner-4-trim.png", width: 198, height: 95, alt: "Isha Multispeciality Hospital" },
+    { src: "/images/partners/partner-5-trim.png", width: 324, height: 143, alt: "Tricolour Hospitals" },
   ],
 };
 

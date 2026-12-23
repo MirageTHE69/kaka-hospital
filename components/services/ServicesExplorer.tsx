@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useMemo, useRef, useState } from "react";
 import { ArrowRight, Building2, Clock, Phone, Search, Siren, X } from "lucide-react";
+import { deptColor } from "@/lib/deptColors";
 import { LineArt, type LineArtName } from "@/components/LineArt";
 
 export type ExplorerItem = {
@@ -11,7 +12,7 @@ export type ExplorerItem = {
   name: string;
   summary: string | null;
   art: LineArtName;
-  image: { src: string; width: number; height: number; alt: string };
+  image: { src: string; width: number; height: number; alt: string; position?: string };
   serviceCount: number;
   /** Lower-cased searchable text: name, summary, service titles, keywords. */
   haystack: string;
@@ -52,7 +53,7 @@ export function ServicesExplorer({
   return (
     <>
       {/* HERO */}
-      <section className="on-dark lightbox !rounded-none after:hidden">
+      <section className="hero-bleed on-dark lightbox !rounded-none">
         <div aria-hidden className="pointer-events-none absolute -right-24 top-10 -z-10 hidden h-[520px] w-[520px] text-film/[0.07] lg:block">
           <LineArt name="knee" className="h-full w-full" />
         </div>
@@ -64,7 +65,7 @@ export function ServicesExplorer({
             <div>
               <h1 className="eyebrow-dark !mb-4">Our Services</h1>
               <p className="font-display text-[15px] font-semibold text-film/80">Explore Medical Department</p>
-              <h2 className="heading-display mt-3 text-white">Complete Health Solutions – Because You Deserve the Best</h2>
+              <h2 className="heading-1 mt-3 !text-white">Complete Health Solutions – Because You Deserve the Best</h2>
 
               {/* Search */}
               <form
@@ -200,7 +201,6 @@ export function ServicesExplorer({
           {filtered.length ? (
             <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {filtered.map((d) => {
-                const emergency = d.slug === "emergency-trauma-care";
                 return (
                   <li key={d.slug} className="group relative flex flex-col overflow-hidden rounded-lightbox border border-slate-200 bg-white transition-shadow hover:shadow-xl hover:shadow-radiograph/10">
                     <div className="relative aspect-[4/3] overflow-hidden bg-film-50">
@@ -210,13 +210,13 @@ export function ServicesExplorer({
                         fill
                         sizes="(min-width: 1024px) 280px, (min-width: 640px) 45vw, 100vw"
                         className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                        style={{ objectPosition: d.image.position ?? "center" }}
                       />
                       <span
-                        className={`absolute bottom-3 left-3 grid h-12 w-12 place-items-center rounded-xl border border-film/25 bg-radiograph/85 p-2 backdrop-blur-sm ${
-                          emergency ? "text-signal" : "text-film"
-                        }`}
+                        style={{ backgroundColor: deptColor(d.slug) }}
+                        className="absolute bottom-3 left-3 grid h-14 w-14 place-items-center rounded-2xl p-2 text-white"
                       >
-                        <LineArt name={d.art} className={`h-full w-full ${emergency ? "glow-signal" : "glow"}`} />
+                        <LineArt name={d.art} className="h-full w-full" />
                       </span>
                     </div>
                     <div className="flex flex-1 flex-col p-5">

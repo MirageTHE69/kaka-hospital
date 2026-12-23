@@ -1,17 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Phone, ShieldCheck, Siren, MapPin } from "lucide-react";
+import { ArrowUpRight, Phone } from "lucide-react";
 import { home } from "@/content/home";
 import { site, telHref } from "@/content/site";
 import { getDoctor } from "@/content/doctors";
 
-import { LineArt } from "@/components/LineArt";
+import { Ribbons } from "@/components/motion/Ribbons";
 import { OpenBookingButton } from "@/components/booking/BookButtons";
 
-const INTERVAL = 3500; // ms each headline stays on screen
+const INTERVAL = 4500; // ms each headline stays on screen
 const doctor = getDoctor("dr-alpesh-parekh")!;
 
 export function HomeHero() {
@@ -42,7 +42,7 @@ export function HomeHero() {
     <section
       aria-roledescription="carousel"
       aria-label="Welcome"
-      className="relative overflow-hidden"
+      className="hero-pull relative isolate overflow-hidden bg-gradient-to-br from-white to-film-100"
       onMouseEnter={() => ((hovering.current = true), sync())}
       onMouseLeave={() => ((hovering.current = false), sync())}
       onFocus={() => ((focused.current = true), sync())}
@@ -53,47 +53,45 @@ export function HomeHero() {
         }
       }}
     >
-      <div className="container-site grid items-center gap-10 pb-28 pt-10 md:pb-36 md:pt-14 lg:min-h-[min(calc(100vh-112px),820px)] lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pb-40">
-        <div>
-          <h1 className="grid">
+      <Ribbons className="absolute inset-0 -z-10 h-full w-full" />
+      <div className="container-site grid min-h-[min(100svh,860px)] gap-6 pt-[calc(var(--header-offset)+2rem)] lg:grid-cols-[1.1fr_1fr]">
+        <div className="self-center lg:pb-16">
+          <p className="font-gujarati text-[22px] font-semibold leading-snug text-ward md:text-[26px]" lang="gu">
+            કેમ છો, વડોદરા?
+          </p>
+          <h1 className="mt-3 grid">
             {slides.map((s, i) => (
               <span
                 key={s.headline}
                 aria-hidden={i !== index}
-                className={`fade-slot heading-display col-start-1 row-start-1 block text-radiograph ${
-                  i === index ? "opacity-100" : "pointer-events-none translate-y-2 opacity-0"
-                }`}
+                className={`heading-display col-start-1 row-start-1 block max-w-[11ch] text-radiograph ${i === index ? "" : "pointer-events-none"}`}
               >
-                {s.headline}
+                {s.headline.split(" ").map((w, k) => (
+                  <Fragment key={k}>
+                  <span className="-mb-[0.12em] inline-block overflow-hidden pb-[0.12em] align-bottom">
+                    <span
+                      className={`hero-word inline-block ${i === index ? "translate-y-0" : "translate-y-[115%]"}`}
+                      style={{ transitionDelay: i === index ? `${200 + k * 70}ms` : "0ms" }}
+                    >
+                      {w}
+                    </span>
+                  </span>{" "}
+                  </Fragment>
+                ))}
               </span>
             ))}
           </h1>
-          <p className="mt-6 max-w-xl text-[19px] leading-relaxed md:text-[21px]">{home.hero.sub}</p>
+          <p className="mt-5 max-w-md text-[19px] leading-relaxed md:text-[21px]">{home.hero.sub}</p>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <OpenBookingButton />
-            <a href={telHref} className="btn-outline">
+            <OpenBookingButton className="btn-primary" />
+            <a href={telHref} className="btn-outline bg-white/70">
               <Phone className="h-5 w-5" aria-hidden />
               Call <span className="tabular">{site.phone.display}</span>
             </a>
           </div>
 
-          <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-[15px] text-slate">
-            <li className="flex items-center gap-2">
-              <ShieldCheck className="h-4 w-4 text-ward" aria-hidden />
-              {site.iso} certified
-            </li>
-            <li className="flex items-center gap-2">
-              <Siren className="h-4 w-4 text-ward" aria-hidden />
-              24×7 Emergency
-            </li>
-            <li className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-ward" aria-hidden />
-              Waghodia Road, Vadodara
-            </li>
-          </ul>
-
-          <div className="mt-10 flex items-center gap-2" role="group" aria-label="Choose headline">
+          <div className="-ml-1 mt-6 flex items-center" role="group" aria-label="Choose headline">
             {slides.map((s, i) => (
               <button
                 key={s.headline}
@@ -101,11 +99,11 @@ export function HomeHero() {
                 onClick={() => setIndex(i)}
                 aria-label={`Show “${s.headline}”`}
                 aria-pressed={i === index}
-                className="group grid h-10 w-10 place-items-center"
+                className="group grid h-10 min-w-10 place-items-center px-1"
               >
                 <span
-                  className={`block h-1.5 rounded-full transition-all ${
-                    i === index ? "w-8 bg-ward" : "w-3 bg-slate-300 group-hover:bg-slate-400"
+                  className={`block h-2 rounded-full transition-all duration-500 ${
+                    i === index ? "w-10 bg-ward" : "w-2 bg-radiograph/25 group-hover:bg-radiograph/50"
                   }`}
                 />
               </button>
@@ -113,51 +111,33 @@ export function HomeHero() {
           </div>
         </div>
 
-        <div className="relative mb-20 md:mb-24">
-          <div className="lightbox aspect-[4/5] w-full sm:aspect-[5/4] lg:aspect-[4/5] lg:max-h-[640px]">
-            {/* One photo per slide, crossfading with the headline */}
-            {slides.map((s, i) => (
-              <Image
-                key={s.image.src}
-                src={s.image.src}
-                alt={i === index ? s.image.alt : ""}
-                aria-hidden={i !== index}
-                fill
-                priority={i === 0}
-                sizes="(min-width: 1024px) 520px, 100vw"
-                className={`fade-slot -z-10 object-cover object-top ${i === index ? "opacity-100" : "opacity-0"}`}
-              />
-            ))}
-            <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-1/4 bg-gradient-to-t from-radiograph/50 to-transparent" />
-
-            {/* Line-art badge — changes with the headline; the knee draws itself on first load */}
-            <div className="absolute left-5 top-5 h-28 w-28 rounded-[16px] border border-film/25 bg-radiograph/85 backdrop-blur-sm md:h-32 md:w-32">
-              {slides.map((s, i) => (
-                <div
-                  key={s.art}
-                  aria-hidden={i !== index}
-                  className={`fade-slot absolute inset-0 grid place-items-center p-3 ${i === index ? "opacity-100" : "opacity-0"}`}
-                >
-                  <LineArt name={s.art} draw={i === 0} title={i === index ? true : undefined} className="glow h-full w-full text-film" />
-                </div>
-              ))}
-            </div>
-            <p className="absolute right-6 top-6 rounded-full bg-radiograph/80 px-3 py-1 text-[13px] font-medium tabular text-film backdrop-blur-sm" aria-hidden>
-              Since {site.since}
-            </p>
-          </div>
+        {/* Dr. Parekh, cut out so he stands in front of the ribbons */}
+        <div className="relative h-[430px] self-end sm:h-[540px] lg:h-[min(76svh,690px)]">
+          {slides.map((s, i) => (
+            <Image
+              key={s.image.src}
+              src={s.image.src}
+              alt={i === index ? s.image.alt : ""}
+              aria-hidden={i !== index}
+              fill
+              priority={i === 0}
+              sizes="(min-width: 1024px) 560px, 100vw"
+              className={`hero-photo object-contain object-bottom ${i === index ? "opacity-100" : "translate-y-6 scale-[0.96] opacity-0"}`}
+            />
+          ))}
           <Link
             href={`/doctor/${doctor.slug}/`}
-            className="group absolute inset-x-4 -bottom-20 z-10 flex items-center justify-between gap-4 rounded-card bg-white p-4 shadow-xl shadow-radiograph/15 md:inset-x-8 md:-bottom-24 md:p-5"
+            className="group absolute bottom-6 right-0 z-10 flex items-center gap-4 rounded-[22px] bg-white p-3 pl-5 shadow-2xl shadow-radiograph/25 md:bottom-10"
           >
-            <span>
-              <span className="block text-[14px] font-semibold text-ward">{doctor.title}</span>
-              <span className="heading-3 block text-radiograph group-hover:text-ward">
-                {doctor.name}
+            <span className="leading-snug">
+              <span className="heading-4 block text-radiograph">{doctor.name}</span>
+              <span className="block text-[14px] text-slate">
+                {doctor.title}, {doctor.qualification}
               </span>
-              <span className="tabular block text-[14px] text-slate-600">{doctor.qualification} · {site.yearsOfService} years of service</span>
             </span>
-            <ArrowRight className="h-5 w-5 shrink-0 text-ward transition-transform group-hover:translate-x-1" aria-hidden />
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-marigold text-radiograph transition-transform duration-300 group-hover:rotate-45">
+              <ArrowUpRight className="h-5 w-5" aria-hidden />
+            </span>
           </Link>
         </div>
       </div>

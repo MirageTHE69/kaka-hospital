@@ -7,7 +7,7 @@ export const gynecology: Department = {
   h1: "Gynecology & Obstetrics",
   summary: "Complete women's health care – from adolescence to menopause and pregnancy.",
   image: { src: "/images/stock/gynecology-ultrasound.jpg", width: 1600, height: 1067, alt: "Pregnancy ultrasound scan in progress" },
-  heroImage: { src: "/images/stock/gynecology-consult.jpg", width: 1600, height: 2400, alt: "Gynaecologist consulting an expectant mother", position: "center" },
+  heroImage: { src: "/images/india/mother-baby.jpg", width: 1600, height: 1067, alt: "Indian mother holding her baby", position: "60% center" },
   art: "motherBaby",
   intro:
     "Complete women's health care – from adolescence to menopause and pregnancy – at KK Multispeciality Hospital, Vadodara.",

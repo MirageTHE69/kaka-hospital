@@ -10,6 +10,7 @@ import { pageMeta } from "@/lib/seo";
 import { servicePageSchema } from "@/lib/schema";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
+import { deptColor } from "@/lib/deptColors";
 import { LineArt } from "@/components/LineArt";
 import { Rich } from "@/components/Rich";
 import { Placeholder } from "@/components/Placeholder";
@@ -134,8 +135,8 @@ function Hero({ d }: { d: Department }) {
                 <LineArt name="ecg" title={true} className="ecg-sweep glow-signal h-20 w-full text-signal" strokeWidth={2} />
               </div>
             ) : (
-              <div className="absolute left-5 top-5 grid h-24 w-24 place-items-center rounded-[14px] border border-film/25 bg-radiograph/85 p-3 backdrop-blur-sm md:h-28 md:w-28">
-                <LineArt name={d.art} title={true} className="glow h-full w-full text-film" />
+              <div style={{ backgroundColor: deptColor(d.slug) }} className="absolute left-5 top-5 grid h-24 w-24 place-items-center rounded-[22px] p-3 md:h-28 md:w-28">
+                <LineArt name={d.art} title={true} className="h-full w-full text-white" />
               </div>
             )}
           </div>
@@ -178,10 +179,10 @@ function Hero({ d }: { d: Department }) {
         {d.chips.length > 0 ? (
           <ul className="grid gap-3 md:grid-cols-3">
             {d.chips.map(({ icon: Icon, title, text }) => (
-              <li key={title} className="flex items-center gap-4 rounded-card bg-film-50 px-5 py-4">
-                <Icon className={`h-7 w-7 shrink-0 ${emergency ? "text-signal-600" : "text-ward"}`} aria-hidden strokeWidth={1.75} />
+              <li key={title} style={{ backgroundColor: deptColor(d.slug) }} className="flex items-center gap-4 rounded-card px-5 py-5 text-white">
+                <Icon className="h-8 w-8 shrink-0" aria-hidden strokeWidth={1.75} />
                 <p className="text-[15px] leading-snug">
-                  <span className="block text-[17px] font-semibold text-radiograph">{title}</span>
+                  <span className="block text-[17px] font-semibold">{title}</span>
                   {text}
                 </p>
               </li>

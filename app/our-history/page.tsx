@@ -18,7 +18,7 @@ export default function HistoryPage() {
   return (
     <>
       {/* HERO — Since 2000 */}
-      <section className="on-dark lightbox !rounded-none after:hidden">
+      <section className="hero-bleed on-dark lightbox !rounded-none">
         <div className="container-site relative pb-10 pt-8 md:pt-10">
           <Breadcrumbs tone="dark" items={[{ label: "About Us", href: "/about-us/" }, { label: "Our History", href: "/our-history/" }]} />
           <div className="relative mt-6 grid min-h-[340px] items-center md:min-h-[460px]">

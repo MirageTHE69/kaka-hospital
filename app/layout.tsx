@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat, Public_Sans } from "next/font/google";
+import { Anek_Gujarati, Anek_Latin, Public_Sans } from "next/font/google";
 import "./globals.css";
 import { site } from "@/content/site";
 import { departments } from "@/content/departments";
@@ -11,11 +11,20 @@ import { BookingProvider } from "@/components/booking/BookingProvider";
 import { JsonLd } from "@/components/JsonLd";
 import { hospitalSchema } from "@/lib/schema";
 
-const montserrat = Montserrat({
+const anek = Anek_Latin({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-montserrat",
+  axes: ["wdth"],
+  variable: "--font-anek",
   display: "swap",
+});
+
+/** Only used for the Gujarati greeting in the home hero. */
+const anekGujarati = Anek_Gujarati({
+  subsets: ["gujarati"],
+  weight: ["600"],
+  variable: "--font-anek-gujarati",
+  display: "swap",
+  preload: false,
 });
 
 const publicSans = Public_Sans({
@@ -38,7 +47,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0F2A3F",
+  themeColor: "#0B1B45",
   width: "device-width",
   initialScale: 1,
 };
@@ -46,12 +55,13 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const menuDepartments = departments.map(({ slug, name, art, summary }) => ({ slug, name, art, summary }));
   return (
-    <html lang="en-IN" className={`${montserrat.variable} ${publicSans.variable}`}>
+    <html lang="en-IN" className={`${anek.variable} ${anekGujarati.variable} ${publicSans.variable}`}>
       <body>
         <JsonLd data={hospitalSchema()} />
         <BookingProvider>
           <SiteHeader departments={menuDepartments} />
-          <main id="main" tabIndex={-1} className="outline-none">
+          <main id="main" tabIndex={-1} className="relative isolate pt-[var(--header-offset)] outline-none">
+              <div aria-hidden className="aura" />
             {children}
           </main>
           <Footer />

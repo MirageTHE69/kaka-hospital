@@ -7,8 +7,8 @@ export const internalMedicine: Department = {
   h1: "Internal Medicine",
   summary:
     "Comprehensive medical care for adults – from diabetes and hypertension to infections and lifestyle-related conditions.",
-  image: { src: "/images/stock/physician-ward.jpg", width: 1600, height: 1067, alt: "Nurse monitoring a patient’s blood pressure in the ward" },
-  heroImage: { src: "/images/stock/physician-bp.jpg", width: 1600, height: 1067, alt: "Physician checking a patient’s blood pressure" },
+  image: { src: "/images/stock/physician-bp.jpg", width: 1600, height: 1067, alt: "Physician checking a patient’s blood pressure" },
+  heroImage: { src: "/images/india/checkup.jpg", width: 1600, height: 2400, alt: "Doctor checking a patient’s weight", position: "60% 20%" },
   art: "heart",
   intro:
     "Comprehensive medical care for adults – from diabetes and hypertension to infections and lifestyle-related conditions – at KK Multispeciality Hospital, Vadodara.",

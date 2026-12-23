@@ -10,7 +10,6 @@ import { formatDate } from "@/lib/blog";
 import { getDoctor } from "@/content/doctors";
 import { BookButton, OpenBookingButton } from "@/components/booking/BookButtons";
 import { LineArt } from "@/components/LineArt";
-import { Placeholder } from "@/components/Placeholder";
 
 export function SectionHeading({
   label,
@@ -117,12 +116,27 @@ export function CtaBand({
 /** Default "Need professional medical & health care?" band. */
 export function DefaultCtaBand({ question = "Need professional medical & health care?" }: { question?: string }) {
   return (
-    <CtaBand question={question}>
-      <a href={telHref} className="btn-light">
-        <Phone className="h-5 w-5" aria-hidden /> Call {site.phone.display}
-      </a>
-      <OpenBookingButton className="btn-outline-light" />
-    </CtaBand>
+    <section className="container-site py-14 md:py-20">
+      <div className="on-dark grid overflow-hidden rounded-lightbox bg-ward text-white md:grid-cols-[1.2fr_1fr]">
+        <div className="self-center px-6 py-10 md:px-12 md:py-14">
+          <p className="heading-2 text-white">{question}</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <OpenBookingButton className="btn-marigold" />
+            <a href={telHref} className="btn-outline-light">
+              <Phone className="h-5 w-5" aria-hidden /> Call {site.phone.display}
+            </a>
+          </div>
+        </div>
+        <Image
+          src="/images/india/namaste.jpg"
+          alt="An elderly Indian woman in a sari smiling with her hands folded in namaste"
+          width={1600}
+          height={1067}
+          sizes="(min-width: 768px) 520px, 100vw"
+          className="h-full max-h-[380px] w-full object-cover object-[45%_20%]"
+        />
+      </div>
+    </section>
   );
 }
 
@@ -151,7 +165,7 @@ export function DoctorPortrait({ doctor, className = "", sizes, priority }: { do
 
 export function DoctorCard({ doctor, bookLabel = "Book", viewLabel = "View Profile" }: { doctor: Doctor; bookLabel?: string; viewLabel?: string }) {
   return (
-    <article className="card group flex flex-col overflow-hidden sm:flex-row">
+    <article className="group flex flex-col overflow-hidden rounded-lightbox bg-white sm:flex-row">
       <DoctorPortrait doctor={doctor} sizes="(min-width: 640px) 240px, 100vw" className="aspect-[4/5] !rounded-none sm:w-[240px] sm:shrink-0 [&::after]:hidden" />
       <div className="flex flex-1 flex-col p-6">
         <p className="text-[15px] font-semibold text-ward">{doctor.title}</p>
@@ -205,25 +219,27 @@ export function PostCard({ post, headingLevel = "h3" }: { post: PostMeta; headin
   );
 }
 
+/** Endless logo train: two identical halves, each wider than any screen, so sliding by exactly one half loops without a jump. */
 export function LogoMarquee() {
-  const logos = [...partners.logos, ...partners.logos];
+  const half = Array.from({ length: 4 }, () => partners.logos).flat();
   return (
-    <section className="border-y border-slate-200 bg-white py-10" aria-label={partners.heading ?? "Partner logos"}>
-      <div className="container-site">
-        {partners.heading ? (
-          <h2 className="mb-6 text-center font-sans text-[16px] font-semibold text-slate-600">{partners.heading}</h2>
-        ) : (
-          <Placeholder className="mb-6">What are these logos (insurance / TPA / certifications)? Add a heading.</Placeholder>
-        )}
-      </div>
-      <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
-        <ul className="flex w-max animate-marquee items-center gap-16 hover:[animation-play-state:paused]">
-          {logos.map((l, i) => (
-            <li key={i} aria-hidden={i >= partners.logos.length ? true : undefined} className="shrink-0">
-              <Image src={l.src} alt={i >= partners.logos.length ? "" : l.alt} width={l.width} height={l.height} className="h-14 w-auto object-contain" />
-            </li>
+    <section className="overflow-hidden bg-white py-12 md:py-16" aria-label={partners.heading ?? "Partner logos"}>
+      {partners.heading && <h2 className="container-site heading-3 mb-8 text-center">{partners.heading}</h2>}
+      <div className="logo-train [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
+        <div className="flex w-max animate-marquee hover:[animation-play-state:paused]">
+          {[0, 1].map((h) => (
+            <ul key={h} aria-hidden={h === 1 || undefined} className="flex shrink-0 items-center">
+              {half.map((l, i) => {
+                const copy = h === 1 || i >= partners.logos.length;
+                return (
+                  <li key={i} aria-hidden={copy || undefined} className="mr-4 grid h-28 w-52 shrink-0 place-items-center rounded-card border border-slate-200 bg-white p-4 md:mr-5 md:h-32 md:w-60">
+                    <Image src={l.src} alt={copy ? "" : l.alt} width={l.width} height={l.height} loading="eager" className="h-full max-h-20 w-full object-contain" />
+                  </li>
+                );
+              })}
+            </ul>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );

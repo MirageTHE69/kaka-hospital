@@ -8,7 +8,7 @@ export const emergency: Department = {
   h1: "Emergency & Trauma Care",
   summary: "24×7 emergency services and trauma care.",
   image: { src: "/images/stock/emergency-room.jpg", width: 1600, height: 1064, alt: "Emergency room with trauma beds and monitoring equipment" },
-  heroImage: { src: "/images/stock/emergency-stretcher.jpg", width: 1600, height: 1068, alt: "Emergency team moving a patient on a stretcher" },
+  heroImage: { src: "/images/india/ambulance.jpg", width: 1600, height: 1067, alt: "Ambulance parked outside a hospital" },
   art: "ecg",
   intro:
     "24×7 emergency services and trauma care at KK Multispeciality Hospital, Vadodara – for accidents, sudden illnesses, and life-threatening conditions.",

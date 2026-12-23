@@ -53,8 +53,8 @@ export function Timeline() {
                 alt=""
                 width={m.image.width}
                 height={m.image.height}
-                sizes="(min-width: 768px) 270px, 60vw"
-                className="aspect-[27/35] w-full max-w-[270px] rounded-lightbox object-cover"
+                sizes="(min-width: 768px) 340px, 60vw"
+                className="aspect-[4/3] w-full max-w-[340px] rounded-lightbox object-cover"
               />
             </div>
           </li>

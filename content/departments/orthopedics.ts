@@ -6,7 +6,7 @@ export const orthopedics: Department = {
   name: "Orthopedics",
   h1: "Orthopedics & Joint Care",
   summary: "Comprehensive bone, joint and spine care with advanced orthopaedic modular OT.",
-  image: { src: "/images/orthopedics.jpg", width: 600, height: 525, alt: "Orthopedic care at KK Multispeciality Hospital, Vadodara" },
+  image: { src: "/images/india/senior.jpg", width: 1600, height: 2844, alt: "A smiling senior man out for a walk", position: "50% 58%" },
   heroImage: { src: "/images/dr-alpesh-parekh.png", width: 1080, height: 1350, alt: "Dr. Alpesh Parekh, Orthopaedic Surgeon at KK Multispeciality Hospital", position: "top" },
   art: "knee",
   intro:

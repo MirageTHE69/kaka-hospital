@@ -16,7 +16,7 @@ export type Department = {
   /** One-line summary for cards / directory. null = CLIENT TO CONFIRM. */
   summary: string | null;
   /** Secondary photo: department cards and the "why choose us" section. */
-  image: { src: string; width: number; height: number; alt: string } | null;
+  image: { src: string; width: number; height: number; alt: string; position?: string } | null;
   /** Main hero photo shown inside the lightbox panel. */
   heroImage: { src: string; width: number; height: number; alt: string; position?: string };
   art: LineArtName;
